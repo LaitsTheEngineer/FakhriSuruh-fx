@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FakhriSuruh — tinggal suruh-suruh aja</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ========== TOAST CONTAINER ========== -->
+<div id="toastContainer"></div>
+
+<!-- ========== LOADING SCREEN ========== -->
+<div id="loadingScreen">
+  <div class="loader-logo">
+    <span class="loader-icon">🛵</span>
+    <h1>FakhriSuruh</h1>
+    <p>tinggal suruh-suruh aja</p>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="nav-brand">
+    <span class="nav-icon">🛵</span>
+    <span class="brand-text">FakhriSuruh</span>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+    <div class="cart-btn" onclick="toggleCart()">
+      <span>🛒</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+    <div id="userBadge" class="user-badge hidden"></div>
+    <button class="nav-logout hidden" id="logoutBtn" onclick="logout()">Keluar</button>
+  </div>
+</nav>
+
+<!-- ========== HERO SECTION ========== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 Platform Jasa Titip #1 Mahasiswa</div>
+    <h1 class="hero-title">
+      <span class="brand-gradient">FakhriSuruh</span>
+    </h1>
+    <p class="hero-slogan">tinggal suruh-suruh aja</p>
+    <p class="hero-desc">Order makanan favoritmu dari mana saja. Kami yang cariin, kami yang anterin. Gampang, cepat, dan terpercaya!</p>
+    <div class="hero-btns">
+      <button class="btn-primary pulse" onclick="scrollToSection('loginSection')">
+        🚀 Mulai Sekarang
+      </button>
+      <button class="btn-outline" onclick="scrollToSection('menuSection')">
+        📋 Lihat Menu
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Order/Hari</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Gedung</span></div>
+      <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Rating</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="floating-card fc1">🌯 Shawarma<br><small>Rp 20.000</small></div>
+    <div class="floating-card fc2">🧋 Boba<br><small>Rp 15.000</small></div>
+    <div class="floating-card fc3">🍜 Mie Ayam<br><small>Rp 18.000</small></div>
+    <div class="hero-emoji">🛵💨</div>
+  </div>
+</section>
+
+<!-- ========== LOGIN SECTION ========== -->
+<section id="loginSection" class="section-container hidden">
+  <div class="section-header">
+    <h2>Masuk ke Akun</h2>
+    <p>Login dulu biar bisa order, bos!</p>
+  </div>
+  <div class="login-card glass-card">
+    <div class="login-avatar">👤</div>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="usernameInput" placeholder="Masukkan username kamu..." autocomplete="off"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="pass-wrap">
+        <input type="password" id="passwordInput" placeholder="Masukkan password..." autocomplete="off"/>
+        <button class="pass-toggle" onclick="togglePass()">👁️</button>
+      </div>
+      <p class="pass-hint" id="passHint"></p>
+    </div>
+    <button class="btn-primary full-width" onclick="handleLogin()">Masuk 🚀</button>
+
+  </div>
+</section>
+
+<!-- ========== MENU SECTION ========== -->
+<section id="menuSection" class="section-container hidden">
+  <div class="section-header">
+    <h2>Menu Hari Ini 🍽️</h2>
+    <p>Pilih yang kamu mau, sisanya biar kami yang urus!</p>
+  </div>
+
+  <!-- Category Filter -->
+  <div class="category-filter" id="categoryFilter">
+    <button class="cat-btn active" onclick="filterCategory('all', this)">🌟 Semua</button>
+    <button class="cat-btn" onclick="filterCategory('middle-east', this)">🌯 Middle East</button>
+    <button class="cat-btn" onclick="filterCategory('asian', this)">🍜 Asian Food</button>
+    <button class="cat-btn" onclick="filterCategory('nusantara', this)">🍛 Nusantara</button>
+    <button class="cat-btn" onclick="filterCategory('beverages', this)">🧋 Beverages</button>
+    <button class="cat-btn" onclick="filterCategory('welfmart', this)">🛒 Welfmart</button>
+  </div>
+
+  <!-- Skeleton Loader -->
+  <div class="menu-grid" id="skeletonGrid">
+    <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line w70"></div><div class="sk-line w40"></div><div class="sk-line w50"></div></div>
+    <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line w70"></div><div class="sk-line w40"></div><div class="sk-line w50"></div></div>
+    <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line w70"></div><div class="sk-line w40"></div><div class="sk-line w50"></div></div>
+    <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line w70"></div><div class="sk-line w40"></div><div class="sk-line w50"></div></div>
+    <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line w70"></div><div class="sk-line w40"></div><div class="sk-line w50"></div></div>
+    <div class="skeleton-card"><div class="sk-img"></div><div class="sk-line w70"></div><div class="sk-line w40"></div><div class="sk-line w50"></div></div>
+  </div>
+
+  <!-- Actual Menu Grid -->
+  <div class="menu-grid hidden" id="menuGrid"></div>
+</section>
+
+<!-- ========== CART SIDEBAR ========== -->
+<div id="cartOverlay" class="cart-overlay hidden" onclick="toggleCart()"></div>
+<div id="cartSidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h3>🛒 Keranjangmu</h3>
+    <button onclick="toggleCart()" class="close-btn">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-total-line">
+      <span>Subtotal</span><span id="subtotalDisplay">Rp 0</span>
+    </div>
+    <div class="cart-total-line" id="discountLine" style="display:none">
+      <span>Diskon Member (20%)</span><span id="discountDisplay" style="color:#4ade80">-Rp 0</span>
+    </div>
+    <div class="cart-total-line total-final">
+      <span>Total</span><span id="totalDisplay">Rp 0</span>
+    </div>
+    <button class="btn-primary full-width" onclick="openCheckout()">Checkout →</button>
+  </div>
+</div>
+
+<!-- ========== CHECKOUT MODAL ========== -->
+<div id="checkoutModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>📋 Detail Order</h3>
+      <button onclick="closeCheckout()" class="close-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Jenis Order</label>
+        <div class="order-type-btns">
+          <button class="type-btn active" onclick="setOrderType('delivery', this)">🛵 Delivery</button>
+          <button class="type-btn" onclick="setOrderType('langsung', this)">🏃 Beli Langsung</button>
+          <button class="type-btn" onclick="setOrderType('booking', this)">📅 Booking</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Pilih Gedung</label>
+        <select id="buildingSelect" onchange="updateTotal()">
+          <option value="sorbonne">Sorbonne (+Rp 5.000/item)</option>
+          <option value="granada">Granada (+Rp 10.000/item)</option>
+          <option value="cordoba">Cordoba (+Rp 15.000/item)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Pilih Jam</label>
+        <input type="time" id="timeInput" onchange="updateTotal()" value="10:00"/>
+        <p class="booking-note" id="peakNote"></p>
+      </div>
+      <div class="form-group">
+        <label>Metode Pembayaran</label>
+        <div class="payment-btns">
+          <button class="pay-btn active" onclick="setPayment('cash', this)">💵 Cash</button>
+          <button class="pay-btn" onclick="setPayment('transfer', this)">🏦 Transfer</button>
+          <button class="pay-btn" onclick="setPayment('ewallet', this)">📱 E-Wallet</button>
+        </div>
+      </div>
+      <div class="checkout-summary">
+        <div class="sum-line"><span>Subtotal</span><span id="chkSubtotal">Rp 0</span></div>
+        <div class="sum-line" id="chkDiscountLine" style="display:none"><span>Diskon Member (20%)</span><span id="chkDiscount" style="color:#4ade80">-Rp 0</span></div>
+        <div class="sum-line" id="chkOngkirLine"><span>Ongkir</span><span id="chkOngkir">Rp 0</span></div>
+        <div class="sum-line" id="chkBookingLine" style="display:none"><span>Booking Fee</span><span id="chkBookingFee">+Rp 2.000</span></div>
+        <div class="sum-line total-final"><span>TOTAL</span><span id="chkTotal">Rp 0</span></div>
+      </div>
+      <button class="btn-primary full-width" onclick="placeOrder()">✅ Pesan Sekarang!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== ORDER HISTORY SECTION ========== -->
+<section id="historySection" class="section-container hidden">
+  <div class="section-header">
+    <h2>Riwayat Order 📜</h2>
+    <p>Semua pesananmu tercatat rapi di sini</p>
+  </div>
+  <div id="orderHistoryList"></div>
+</section>
+
+<!-- ========== TRACKING MODAL ========== -->
+<div id="trackingModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>📍 Tracking Pesanan</h3>
+      <button onclick="closeTracking()" class="close-btn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="trackingOrderInfo" class="tracking-info"></div>
+      <div class="tracking-steps">
+        <div class="step" id="step1">
+          <div class="step-icon">📋</div>
+          <div class="step-label">Diproses</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step" id="step2">
+          <div class="step-icon">🛵</div>
+          <div class="step-label">Dikirim</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step" id="step3">
+          <div class="step-icon">✅</div>
+          <div class="step-label">Sampai</div>
+        </div>
+      </div>
+      <div id="adminStatusUpdate" class="hidden">
+        <div class="form-group" style="margin-top:1.5rem">
+          <label>Update Status (Admin)</label>
+          <div class="order-type-btns">
+            <button class="type-btn" onclick="updateOrderStatus('diproses')">📋 Diproses</button>
+            <button class="type-btn" onclick="updateOrderStatus('dikirim')">🛵 Dikirim</button>
+            <button class="type-btn" onclick="updateOrderStatus('sampai')">✅ Sampai</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TESTIMONI SECTION ========== -->
+<section id="testimoniSection" class="section-container hidden">
+  <div class="section-header">
+    <h2>Kata Mereka 💬</h2>
+    <p>Testimoni nyata dari pelanggan setia kami</p>
+  </div>
+  <div class="testi-grid" id="testiGrid"></div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer id="mainFooter" class="hidden">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <span>🛵</span> <strong>FakhriSuruh</strong>
+      <p>tinggal suruh-suruh aja</p>
+    </div>
+    <div class="footer-info">
+      <p>📍 Sorbonne • Granada • Cordoba</p>
+      <p>⏰ Buka: 08:00 – 22:00</p>
+      <p>📱 WA: 0812-FAKHRI-AJA</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 FakhriSuruh. Made with ❤️ buat mahasiswa kelaparan.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
